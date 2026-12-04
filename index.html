@@ -369,7 +369,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
     </div>
     <div class="steps">
       <div class="step"><div class="num">1</div><h3>Pilih menu &amp; level</h3><p>Masukkan menu ke keranjang, lalu atur level pedas 1–5 dan extra topping untuk tiap menu satu per satu — tiap porsi bisa beda. Menu yang sama pun bisa diduplikat kalau mau dua level berbeda.</p></div>
-      <div class="step"><div class="num">2</div><h3>Kirim via WhatsApp</h3><p>Isi nama dan alamat / keterangan ambil di lapak, lalu kirim. Pesananmu terkirim sebagai satu pesan yang rapi ke dapur.</p></div>
+      <div class="step"><div class="num">2</div><h3>Kirim via WhatsApp</h3><p>Isi nama kamu — kalau pilih antar kurir lapak, isi juga alamat antarnya — lalu kirim. Pesananmu terkirim sebagai satu pesan yang rapi ke dapur.</p></div>
       <div class="step"><div class="num">3</div><h3>Bayar &amp; ambil / diantar</h3><p>Bayar tunai, QRIS, atau transfer saat konfirmasi. Bisa ambil di lapak atau diantar ojol — kuah dipisah biar kerupuk tetap kenyal.</p></div>
     </div>
   </div>
@@ -479,7 +479,8 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
       <div class="field"><label for="fMethod">Diambil / diantar?</label>
         <select id="fMethod"><option>Ambil di lapak</option><option>Antar kurir lapak (radius 2 km)</option><option>Ojol — saya pesan sendiri</option></select>
       </div>
-      <div class="field"><label for="fNote">Catatan umum (opsional)</label><textarea id="fNote" placeholder="cth. Kuah jangan terlalu banyak, alamat: Jl. Melati No. 5"></textarea></div>
+      <div class="field" id="addrField" hidden><label for="fAddress">Alamat antar *</label><textarea id="fAddress" placeholder="cth. Jl. Melati No. 5, RT 03/RW 02 — patokan: pagar hitam, depan warung kopi" autocomplete="street-address"></textarea><p class="note" style="text-align:left;margin:6px 0 0">Khusus antar kurir lapak (radius 2 km dari lapak). Ongkir diinfo admin saat konfirmasi.</p></div>
+      <div class="field"><label for="fNote">Catatan umum (opsional)</label><textarea id="fNote" placeholder="cth. Kuah jangan terlalu banyak, jangan pakai daun bawang"></textarea></div>
     </div>
   </div>
   <div class="drawer-foot">
@@ -627,10 +628,24 @@ function renderCart(){
 }
 renderCart();
 
+/* alamat antar — hanya tampil & wajib diisi untuk metode antar kurir lapak */
+var methodSel = document.getElementById("fMethod");
+var addrField = document.getElementById("addrField");
+var addrInput = document.getElementById("fAddress");
+function isCourier(){ return methodSel.value.indexOf("Antar kurir") === 0; }
+function syncAddressField(){
+  addrField.hidden = !isCourier();
+  if(!isCourier()) addrInput.style.borderColor = "";
+}
+methodSel.addEventListener("change", syncAddressField);
+syncAddressField();
+
 document.getElementById("checkoutBtn").addEventListener("click", function(){
   if(cartTotalQty() === 0){ openCart(); document.getElementById("cartItems").scrollIntoView({behavior:"smooth"}); return; }
   var name = document.getElementById("fName").value.trim();
   if(!name){ document.getElementById("fName").focus(); document.getElementById("fName").style.borderColor = "var(--red)"; return; }
+  var address = addrInput.value.trim();
+  if(isCourier() && !address){ addrInput.focus(); addrInput.style.borderColor = "var(--red)"; addrInput.scrollIntoView({behavior:"smooth", block:"center"}); return; }
   var lines = ["Halo Teh Rina, saya mau pesan seblak:", ""];
   cart.forEach(function(e, idx){
     var m = getMenu(e.menuId);
@@ -646,7 +661,8 @@ document.getElementById("checkoutBtn").addEventListener("click", function(){
   });
   lines.push("Total: " + rp(cartTotalPrice()));
   lines.push("Nama: " + name);
-  lines.push("Metode: " + document.getElementById("fMethod").value);
+  lines.push("Metode: " + methodSel.value);
+  if(isCourier()) lines.push("Alamat antar: " + address);
   var note = document.getElementById("fNote").value.trim();
   if(note) lines.push("Catatan: " + note);
   window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(lines.join("\n")), "_blank");
