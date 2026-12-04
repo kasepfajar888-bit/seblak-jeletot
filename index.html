@@ -203,12 +203,26 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
 .drawer header h3{font-size:1.15rem}
 .iconbtn{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:1.1rem}
 .drawer-body{flex:1;overflow:auto;padding:18px 20px}
-.cart-item{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.cart-item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.ci-top{display:flex;gap:12px}
 .cart-item img{width:62px;height:62px;border-radius:10px;object-fit:cover;flex:none}
 .cart-item strong{font-size:.92rem;display:block;line-height:1.35}
 .cart-item .cp{color:var(--red);font-weight:800;font-size:.88rem}
 .qty{display:flex;align-items:center;gap:8px;margin-top:6px}
 .qty button{width:36px;height:36px;min-height:36px;border-radius:9px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:800}
+.ci-remove{width:36px;height:36px;min-height:36px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;flex:none;font-size:.85rem}
+.ci-controls{margin-top:12px;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:10px}
+.ci-controls label{font-size:.78rem;font-weight:800;letter-spacing:.02em;color:var(--muted);display:block;margin-bottom:5px}
+.ci-controls select{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--bg);color:var(--ink);min-height:44px}
+.top-chips{display:flex;flex-wrap:wrap;gap:6px}
+.top-chip{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:7px 11px;font-size:.8rem;font-weight:700;cursor:pointer;min-height:36px}
+.top-chip small{opacity:.75;font-weight:600}
+.top-chip.active{background:var(--red);border-color:var(--red);color:#fff}
+.ci-sub{font-size:.82rem;color:var(--muted)}
+.ci-sub strong{display:inline;color:var(--ink);font-size:.82rem}
+.ci-dup{width:100%;border:1.5px dashed color-mix(in srgb,var(--orange) 55%,var(--line));background:var(--surface2);color:var(--ink);border-radius:10px;padding:9px;font-weight:700;font-size:.84rem;cursor:pointer;min-height:44px}
+.cart-hint{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 13px;font-size:.86rem;margin-bottom:14px}
+.cart-hint strong{color:var(--red)}
 .empty{text-align:center;color:var(--muted);padding:36px 10px}
 .field{margin-bottom:13px}
 .field label{display:block;font-weight:700;font-size:.88rem;margin-bottom:6px}
@@ -288,7 +302,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
     <div class="section-head">
       <span class="label">Menu Andalan</span>
       <h2>Pilih seblakmu, atur levelnya</h2>
-      <p>Semua menu sudah termasuk kerupuk, telur orak-arik, dan sayur. Klik “+ Keranjang”, tentukan level pedasnya di keranjang, lalu kirim pesanan ke WhatsApp.</p>
+      <p>Semua menu sudah termasuk kerupuk, telur orak-arik, dan sayur. Klik “+ Keranjang” — di keranjang, tiap menu bisa diatur level pedas &amp; toppingnya sendiri-sendiri, jadi pesan 3 menu dengan level dan topping beda-beda pun nggak masalah.</p>
     </div>
     <div class="filters" role="group" aria-label="Filter menu">
       <button class="chipbtn active" data-filter="all">Semua</button>
@@ -307,7 +321,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
       <div>
         <span class="label" style="color:var(--amber)">Seberapa Berani Kamu?</span>
         <h2>Coba geser level pedasnya</h2>
-        <p>Klik angka di bawah buat lihat gambaran rasanya. Level ini nanti ikut terkirim di pesanan WhatsApp kamu, jadi dapur nggak akan salah racik.</p>
+        <p>Klik angka di bawah buat lihat gambaran rasanya. Nanti di keranjang, levelnya bisa kamu atur lagi per menu — tiap porsi boleh beda level, dan semuanya ikut terkirim jelas di pesanan WhatsApp, jadi dapur nggak akan salah racik.</p>
         <div class="level-btns" id="levelBtns">
           <button class="lvl" data-lvl="1">1</button>
           <button class="lvl" data-lvl="2">2</button>
@@ -331,7 +345,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
     <div class="section-head">
       <span class="label">Extra Topping</span>
       <h2>Kurang puas? Tambah topping</h2>
-      <p>Tulis topping tambahan di catatan pesanan, harganya ditotal otomatis oleh admin saat konfirmasi.</p>
+      <p>Pilih toppingnya langsung di keranjang, nempel per menu — jadi menu satu bisa tambah ceker, menu lain tambah dumpling, bebas beda-beda. Harganya langsung kehitung di total.</p>
     </div>
     <div class="top-grid">
       <div class="top-item"><strong>Telur Ayam</strong><span>+Rp3 rb</span></div>
@@ -354,7 +368,7 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
       <h2>Tiga langkah, langsung dimasak</h2>
     </div>
     <div class="steps">
-      <div class="step"><div class="num">1</div><h3>Pilih menu &amp; level</h3><p>Masukkan menu ke keranjang, tentukan level pedas 1–5 dan tulis catatan — misalnya “kuahnya jangan terlalu banyak”.</p></div>
+      <div class="step"><div class="num">1</div><h3>Pilih menu &amp; level</h3><p>Masukkan menu ke keranjang, lalu atur level pedas 1–5 dan extra topping untuk tiap menu satu per satu — tiap porsi bisa beda. Menu yang sama pun bisa diduplikat kalau mau dua level berbeda.</p></div>
       <div class="step"><div class="num">2</div><h3>Kirim via WhatsApp</h3><p>Isi nama dan alamat / keterangan ambil di lapak, lalu kirim. Pesananmu terkirim sebagai satu pesan yang rapi ke dapur.</p></div>
       <div class="step"><div class="num">3</div><h3>Bayar &amp; ambil / diantar</h3><p>Bayar tunai, QRIS, atau transfer saat konfirmasi. Bisa ambil di lapak atau diantar ojol — kuah dipisah biar kerupuk tetap kenyal.</p></div>
     </div>
@@ -458,23 +472,14 @@ footer.site .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:
     <button class="iconbtn" id="closeDrawer" aria-label="Tutup keranjang">✕</button>
   </header>
   <div class="drawer-body">
+    <div class="cart-hint">🌶️ <strong>Level &amp; topping diatur per menu</strong> — tiap item di bawah punya pengaturannya sendiri, jadi 3 menu dengan level dan topping beda-beda bisa dalam satu pesanan.</div>
     <div id="cartItems"></div>
     <div id="checkoutForm">
-      <div class="field">
-        <label for="fLevel">Level pedas untuk pesanan ini</label>
-        <select id="fLevel">
-          <option value="1">Level 1 — Pedas Manja</option>
-          <option value="2">Level 2 — Pedas Sedang</option>
-          <option value="3">Level 3 — Pedas Nampol</option>
-          <option value="4" selected>Level 4 — Pedas Jeletot</option>
-          <option value="5">Level 5 — Pedas Meledak</option>
-        </select>
-      </div>
       <div class="field"><label for="fName">Nama kamu *</label><input id="fName" type="text" placeholder="cth. Dinda" autocomplete="name"></div>
       <div class="field"><label for="fMethod">Diambil / diantar?</label>
         <select id="fMethod"><option>Ambil di lapak</option><option>Antar kurir lapak (radius 2 km)</option><option>Ojol — saya pesan sendiri</option></select>
       </div>
-      <div class="field"><label for="fNote">Catatan &amp; topping tambahan</label><textarea id="fNote" placeholder="cth. Tambah ceker 1, kuah jangan terlalu banyak, alamat: Jl. Melati No. 5"></textarea></div>
+      <div class="field"><label for="fNote">Catatan umum (opsional)</label><textarea id="fNote" placeholder="cth. Kuah jangan terlalu banyak, alamat: Jl. Melati No. 5"></textarea></div>
     </div>
   </div>
   <div class="drawer-foot">
@@ -500,10 +505,27 @@ var LEVELS = {
   4:{name:"Level 4 — Pedas Jeletot", flames:"●●●●○", desc:"Pedasnya nampol dan bikin keringetan, tapi masih bisa dinikmati. Ini level favorit pelanggan tetap."},
   5:{name:"Level 5 — Pedas Meledak", flames:"●●●●●", desc:"Cabai rawit setan full. Bibir bergetar, keringat bercucuran. Pesan level ini berarti kamu sudah siap dengan konsekuensinya."}
 };
+var TOPPINGS = [
+  {id:"telur", name:"Telur Ayam", price:3000},
+  {id:"bakso", name:"Bakso Sapi (3 pcs)", price:4000},
+  {id:"ceker", name:"Ceker (3 pcs)", price:5000},
+  {id:"sosis", name:"Sosis", price:4000},
+  {id:"dumpling", name:"Dumpling Keju", price:5000},
+  {id:"tulang", name:"Tulang Ayam", price:6000},
+  {id:"mie", name:"Mie Kuning", price:3000},
+  {id:"kerupuk", name:"Kerupuk Extra", price:2000}
+];
 var WA_NUMBER = "6281234567890";
-var cart = {};
+var cart = [];
+var cartSeq = 0;
+var defaultLevel = 4;
 function rp(n){ return "Rp" + n.toLocaleString("id-ID"); }
 function flames(n){ var s=""; for(var i=1;i<=5;i++){ s += i<=n ? "●" : "○"; } return s; }
+function getMenu(id){ return MENU.find(function(x){ return x.id===id; }); }
+function getTopping(id){ return TOPPINGS.find(function(x){ return x.id===id; }); }
+function entryUnitPrice(e){ var t = getMenu(e.menuId).price; e.toppings.forEach(function(tid){ t += getTopping(tid).price; }); return t; }
+function entryTotal(e){ return entryUnitPrice(e) * e.qty; }
+function sameSignature(a, b){ return a.menuId===b.menuId && a.level===b.level && a.toppings.slice().sort().join(",")===b.toppings.slice().sort().join(","); }
 
 var grid = document.getElementById("menuGrid");
 function renderMenu(filter){
@@ -542,7 +564,7 @@ document.querySelectorAll(".lvl").forEach(function(b){
     document.getElementById("lvlFlames").textContent = L.flames;
     document.getElementById("lvlName").textContent = L.name;
     document.getElementById("lvlDesc").textContent = L.desc;
-    document.getElementById("fLevel").value = b.getAttribute("data-lvl");
+    defaultLevel = parseInt(b.getAttribute("data-lvl"), 10);
   });
 });
 
@@ -554,24 +576,54 @@ document.getElementById("cartFab").addEventListener("click", openCart);
 document.getElementById("closeDrawer").addEventListener("click", closeCart);
 overlay.addEventListener("click", closeCart);
 
-function addToCart(id){ cart[id] = (cart[id]||0) + 1; renderCart(); }
-function cartTotalQty(){ var t=0; for(var k in cart) t += cart[k]; return t; }
-function cartTotalPrice(){ var t=0; for(var k in cart){ var m = MENU.find(function(x){return x.id===k;}); t += m.price * cart[k]; } return t; }
+function addToCart(id){
+  var candidate = {menuId:id, level:defaultLevel, toppings:[]};
+  var existing = null;
+  cart.forEach(function(e){ if(sameSignature(e, candidate)) existing = e; });
+  if(existing){ existing.qty++; }
+  else { cartSeq++; cart.push({key:cartSeq, menuId:id, qty:1, level:defaultLevel, toppings:[]}); }
+  renderCart();
+}
+function findEntry(key){ return cart.find(function(e){ return e.key===key; }); }
+function cartTotalQty(){ var t=0; cart.forEach(function(e){ t += e.qty; }); return t; }
+function cartTotalPrice(){ var t=0; cart.forEach(function(e){ t += entryTotal(e); }); return t; }
+function levelOptions(sel){
+  var h = "";
+  for(var i=1;i<=5;i++){ h += '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+LEVELS[i].name+'</option>'; }
+  return h;
+}
 function renderCart(){
   document.getElementById("cartCount").textContent = cartTotalQty();
   document.getElementById("cartTotal").textContent = rp(cartTotalPrice());
   var box = document.getElementById("cartItems");
-  if(cartTotalQty() === 0){ box.innerHTML = '<div class="empty">Keranjangmu masih kosong.<br>Pilih menu favoritmu dulu, ya.</div>'; return; }
+  if(cart.length === 0){ box.innerHTML = '<div class="empty">Keranjangmu masih kosong.<br>Pilih menu favoritmu dulu, ya.</div>'; return; }
   box.innerHTML = "";
-  MENU.forEach(function(m){
-    if(!cart[m.id]) return;
+  cart.forEach(function(e){
+    var m = getMenu(e.menuId);
+    var chips = TOPPINGS.map(function(t){
+      var on = e.toppings.indexOf(t.id) !== -1;
+      return '<button type="button" class="top-chip'+(on?' active':'')+'" data-top-key="'+e.key+'" data-top-id="'+t.id+'" aria-pressed="'+on+'">'+t.name+' <small>+'+rp(t.price)+'</small></button>';
+    }).join("");
+    var topNames = e.toppings.map(function(tid){ return getTopping(tid).name; });
+    var sub = 'Harga per porsi: <strong>'+rp(entryUnitPrice(e))+'</strong>' + (topNames.length ? ' (termasuk topping: '+topNames.join(", ")+')' : ' (tanpa extra topping)');
     var row = document.createElement("div");
     row.className = "cart-item";
-    row.innerHTML = '<img src="'+m.img+'" alt=""><div style="flex:1"><strong>'+m.name+'</strong><span class="cp">'+rp(m.price)+'</span><div class="qty"><button data-dec="'+m.id+'" aria-label="Kurangi">−</button><span>'+cart[m.id]+'</span><button data-inc="'+m.id+'" aria-label="Tambah">+</button></div></div><strong>'+rp(m.price*cart[m.id])+'</strong>';
+    row.innerHTML =
+      '<div class="ci-top"><img src="'+m.img+'" alt=""><div style="flex:1;min-width:0"><strong>'+m.name+'</strong><span class="cp">'+rp(m.price)+' / porsi</span><div class="qty"><button data-dec-key="'+e.key+'" aria-label="Kurangi">−</button><span>'+e.qty+'</span><button data-inc-key="'+e.key+'" aria-label="Tambah">+</button></div></div><div style="text-align:right"><strong>'+rp(entryTotal(e))+'</strong><br><button class="ci-remove" data-remove-key="'+e.key+'" aria-label="Hapus item">✕</button></div></div>' +
+      '<div class="ci-controls">' +
+        '<div><label for="lvl-'+e.key+'">Level pedas — khusus menu ini</label><select id="lvl-'+e.key+'" data-level-key="'+e.key+'">'+levelOptions(e.level)+'</select></div>' +
+        '<div><label>Extra topping — khusus menu ini (per porsi)</label><div class="top-chips">'+chips+'</div></div>' +
+        '<div class="ci-sub">'+sub+'</div>' +
+        '<button type="button" class="ci-dup" data-dup-key="'+e.key+'">＋ Pesan menu ini lagi dengan level / topping lain</button>' +
+      '</div>';
     box.appendChild(row);
   });
-  box.querySelectorAll("[data-inc]").forEach(function(b){ b.addEventListener("click", function(){ cart[b.getAttribute("data-inc")]++; renderCart(); }); });
-  box.querySelectorAll("[data-dec]").forEach(function(b){ b.addEventListener("click", function(){ var id=b.getAttribute("data-dec"); cart[id]--; if(cart[id]<=0) delete cart[id]; renderCart(); }); });
+  box.querySelectorAll("[data-inc-key]").forEach(function(b){ b.addEventListener("click", function(){ findEntry(+b.getAttribute("data-inc-key")).qty++; renderCart(); }); });
+  box.querySelectorAll("[data-dec-key]").forEach(function(b){ b.addEventListener("click", function(){ var e = findEntry(+b.getAttribute("data-dec-key")); e.qty--; if(e.qty<=0) cart = cart.filter(function(x){ return x.key!==e.key; }); renderCart(); }); });
+  box.querySelectorAll("[data-remove-key]").forEach(function(b){ b.addEventListener("click", function(){ var k = +b.getAttribute("data-remove-key"); cart = cart.filter(function(x){ return x.key!==k; }); renderCart(); }); });
+  box.querySelectorAll("[data-dup-key]").forEach(function(b){ b.addEventListener("click", function(){ var e = findEntry(+b.getAttribute("data-dup-key")); cartSeq++; cart.push({key:cartSeq, menuId:e.menuId, qty:1, level:e.level, toppings:e.toppings.slice()}); renderCart(); }); });
+  box.querySelectorAll("[data-level-key]").forEach(function(s){ s.addEventListener("change", function(){ findEntry(+s.getAttribute("data-level-key")).level = parseInt(s.value, 10); renderCart(); }); });
+  box.querySelectorAll("[data-top-key]").forEach(function(b){ b.addEventListener("click", function(){ var e = findEntry(+b.getAttribute("data-top-key")); var tid = b.getAttribute("data-top-id"); var i = e.toppings.indexOf(tid); if(i===-1) e.toppings.push(tid); else e.toppings.splice(i,1); renderCart(); }); });
 }
 renderCart();
 
@@ -579,12 +631,20 @@ document.getElementById("checkoutBtn").addEventListener("click", function(){
   if(cartTotalQty() === 0){ openCart(); document.getElementById("cartItems").scrollIntoView({behavior:"smooth"}); return; }
   var name = document.getElementById("fName").value.trim();
   if(!name){ document.getElementById("fName").focus(); document.getElementById("fName").style.borderColor = "var(--red)"; return; }
-  var lvl = document.getElementById("fLevel");
   var lines = ["Halo Teh Rina, saya mau pesan seblak:", ""];
-  MENU.forEach(function(m){ if(cart[m.id]) lines.push("• " + m.name + " x" + cart[m.id] + " — " + rp(m.price*cart[m.id])); });
-  lines.push("");
-  lines.push("Level pedas: " + lvl.options[lvl.selectedIndex].text);
-  lines.push("Total menu: " + rp(cartTotalPrice()));
+  cart.forEach(function(e, idx){
+    var m = getMenu(e.menuId);
+    lines.push((idx+1) + ". " + m.name + " x" + e.qty + " — " + rp(entryTotal(e)));
+    lines.push("   Level pedas: " + LEVELS[e.level].name);
+    if(e.toppings.length){
+      lines.push("   Extra topping: " + e.toppings.map(function(tid){ var t = getTopping(tid); return t.name + " (+" + rp(t.price) + "/porsi)"; }).join(", "));
+    } else {
+      lines.push("   Extra topping: —");
+    }
+    lines.push("   Harga per porsi: " + rp(entryUnitPrice(e)));
+    lines.push("");
+  });
+  lines.push("Total: " + rp(cartTotalPrice()));
   lines.push("Nama: " + name);
   lines.push("Metode: " + document.getElementById("fMethod").value);
   var note = document.getElementById("fNote").value.trim();
